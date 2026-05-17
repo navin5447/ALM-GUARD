@@ -1,0 +1,10 @@
+{
+  "id": 43,
+  "audio_file": "audio\\sample_0043_ta_normal.mp3",
+  "text": "The conference room is available",
+  "language": "ta",
+  "category": "normal",
+  "emotion": "neutral",
+  "threat_level": "low",
+  "created_at": "2026-01-07T20:59:17.500369"
+}

@@ -1,0 +1,10 @@
+{
+  "id": 23,
+  "audio_file": "audio\\sample_0023_hi_emergency.mp3",
+  "text": "Security breach at main gate",
+  "language": "hi",
+  "category": "emergency",
+  "emotion": "panic",
+  "threat_level": "critical",
+  "created_at": "2026-01-07T20:59:09.316880"
+}

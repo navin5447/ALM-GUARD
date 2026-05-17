@@ -1,0 +1,10 @@
+{
+  "id": 37,
+  "audio_file": "audio\\sample_0037_ta_emergency.mp3",
+  "text": "Fire alarm activated in building B",
+  "language": "ta",
+  "category": "emergency",
+  "emotion": "panic",
+  "threat_level": "critical",
+  "created_at": "2026-01-07T20:59:15.178044"
+}

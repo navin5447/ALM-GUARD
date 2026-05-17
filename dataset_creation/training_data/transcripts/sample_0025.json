@@ -1,0 +1,10 @@
+{
+  "id": 25,
+  "audio_file": "audio\\sample_0025_hi_emergency.mp3",
+  "text": "Evacuate the building now",
+  "language": "hi",
+  "category": "emergency",
+  "emotion": "panic",
+  "threat_level": "critical",
+  "created_at": "2026-01-07T20:59:10.038188"
+}

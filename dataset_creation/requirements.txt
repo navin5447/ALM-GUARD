@@ -1,0 +1,38 @@
+# Phase 1: Dataset Creation Requirements
+
+# Data Collection
+datasets>=2.14.0
+yt-dlp>=2023.0.0
+requests>=2.31.0
+
+# Audio Processing
+librosa>=0.10.0
+soundfile>=0.12.0
+pydub>=0.25.0-
+ffmpeg-python>=0.2.0
+
+# AI for Q&A Generation
+anthropic>=0.18.0
+openai>=1.0.0
+
+# Emotion Recognition
+transformers>=4.35.0
+torch>=2.0.0
+torchaudio>=2.0.0
+
+# Speaker Diarization
+pyannote.audio>=3.0.0
+speechbrain>=0.5.0
+
+# Annotation Tools
+label-studio>=1.9.0
+# prodigy>=1.13.0  # Paid tool - install separately if needed
+
+# Data Management
+pandas>=2.0.0
+numpy>=1.24.0,<2.0.0
+scipy>=1.11.0
+
+# Utilities
+tqdm>=4.66.0
+python-dotenv>=1.0.0

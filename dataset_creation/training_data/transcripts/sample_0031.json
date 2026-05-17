@@ -1,0 +1,10 @@
+{
+  "id": 31,
+  "audio_file": "audio\\sample_0031_ta_threat.mp3",
+  "text": "There is a suspicious package near the entrance",
+  "language": "ta",
+  "category": "threat",
+  "emotion": "fear",
+  "threat_level": "high",
+  "created_at": "2026-01-07T20:59:12.486348"
+}

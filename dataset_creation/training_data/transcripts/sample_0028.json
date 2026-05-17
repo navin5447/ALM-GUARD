@@ -1,0 +1,10 @@
+{
+  "id": 28,
+  "audio_file": "audio\\sample_0028_hi_normal.mp3",
+  "text": "The conference room is available",
+  "language": "hi",
+  "category": "normal",
+  "emotion": "neutral",
+  "threat_level": "low",
+  "created_at": "2026-01-07T20:59:11.170262"
+}

@@ -1,0 +1,10 @@
+{
+  "id": 6,
+  "audio_file": "audio\\sample_0006_en_emergency.mp3",
+  "text": "Medical emergency on third floor",
+  "language": "en",
+  "category": "emergency",
+  "emotion": "panic",
+  "threat_level": "critical",
+  "created_at": "2026-01-07T20:59:00.481183"
+}

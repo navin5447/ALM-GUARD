@@ -1,0 +1,452 @@
+[
+  {
+    "id": 1,
+    "audio_file": "audio\\sample_0001_en_threat.mp3",
+    "text": "There is a suspicious package near the entrance",
+    "language": "en",
+    "category": "threat",
+    "emotion": "fear",
+    "threat_level": "high",
+    "created_at": "2026-01-07T20:58:58.854673"
+  },
+  {
+    "id": 2,
+    "audio_file": "audio\\sample_0002_en_threat.mp3",
+    "text": "I heard gunshots from the north building",
+    "language": "en",
+    "category": "threat",
+    "emotion": "fear",
+    "threat_level": "high",
+    "created_at": "2026-01-07T20:58:59.084819"
+  },
+  {
+    "id": 3,
+    "audio_file": "audio\\sample_0003_en_threat.mp3",
+    "text": "Someone is following me, I need help",
+    "language": "en",
+    "category": "threat",
+    "emotion": "fear",
+    "threat_level": "high",
+    "created_at": "2026-01-07T20:58:59.374643"
+  },
+  {
+    "id": 4,
+    "audio_file": "audio\\sample_0004_en_threat.mp3",
+    "text": "There's smoke coming from the basement",
+    "language": "en",
+    "category": "threat",
+    "emotion": "fear",
+    "threat_level": "high",
+    "created_at": "2026-01-07T20:58:59.905794"
+  },
+  {
+    "id": 5,
+    "audio_file": "audio\\sample_0005_en_threat.mp3",
+    "text": "Unidentified person trying to access restricted area",
+    "language": "en",
+    "category": "threat",
+    "emotion": "fear",
+    "threat_level": "high",
+    "created_at": "2026-01-07T20:59:00.216242"
+  },
+  {
+    "id": 6,
+    "audio_file": "audio\\sample_0006_en_emergency.mp3",
+    "text": "Medical emergency on third floor",
+    "language": "en",
+    "category": "emergency",
+    "emotion": "panic",
+    "threat_level": "critical",
+    "created_at": "2026-01-07T20:59:00.481183"
+  },
+  {
+    "id": 7,
+    "audio_file": "audio\\sample_0007_en_emergency.mp3",
+    "text": "Fire alarm activated in building B",
+    "language": "en",
+    "category": "emergency",
+    "emotion": "panic",
+    "threat_level": "critical",
+    "created_at": "2026-01-07T20:59:00.869050"
+  },
+  {
+    "id": 8,
+    "audio_file": "audio\\sample_0008_en_emergency.mp3",
+    "text": "Security breach at main gate",
+    "language": "en",
+    "category": "emergency",
+    "emotion": "panic",
+    "threat_level": "critical",
+    "created_at": "2026-01-07T20:59:01.545528"
+  },
+  {
+    "id": 9,
+    "audio_file": "audio\\sample_0009_en_emergency.mp3",
+    "text": "Need immediate assistance",
+    "language": "en",
+    "category": "emergency",
+    "emotion": "panic",
+    "threat_level": "critical",
+    "created_at": "2026-01-07T20:59:02.144952"
+  },
+  {
+    "id": 10,
+    "audio_file": "audio\\sample_0010_en_emergency.mp3",
+    "text": "Evacuate the building now",
+    "language": "en",
+    "category": "emergency",
+    "emotion": "panic",
+    "threat_level": "critical",
+    "created_at": "2026-01-07T20:59:02.854666"
+  },
+  {
+    "id": 11,
+    "audio_file": "audio\\sample_0011_en_normal.mp3",
+    "text": "Meeting scheduled for 3 PM today",
+    "language": "en",
+    "category": "normal",
+    "emotion": "neutral",
+    "threat_level": "low",
+    "created_at": "2026-01-07T20:59:03.186280"
+  },
+  {
+    "id": 12,
+    "audio_file": "audio\\sample_0012_en_normal.mp3",
+    "text": "Can you check the inventory report",
+    "language": "en",
+    "category": "normal",
+    "emotion": "neutral",
+    "threat_level": "low",
+    "created_at": "2026-01-07T20:59:03.614193"
+  },
+  {
+    "id": 13,
+    "audio_file": "audio\\sample_0013_en_normal.mp3",
+    "text": "The conference room is available",
+    "language": "en",
+    "category": "normal",
+    "emotion": "neutral",
+    "threat_level": "low",
+    "created_at": "2026-01-07T20:59:04.271649"
+  },
+  {
+    "id": 14,
+    "audio_file": "audio\\sample_0014_en_normal.mp3",
+    "text": "Please update the attendance sheet",
+    "language": "en",
+    "category": "normal",
+    "emotion": "neutral",
+    "threat_level": "low",
+    "created_at": "2026-01-07T20:59:04.715611"
+  },
+  {
+    "id": 15,
+    "audio_file": "audio\\sample_0015_en_normal.mp3",
+    "text": "I'll be working from home tomorrow",
+    "language": "en",
+    "category": "normal",
+    "emotion": "neutral",
+    "threat_level": "low",
+    "created_at": "2026-01-07T20:59:05.017600"
+  },
+  {
+    "id": 16,
+    "audio_file": "audio\\sample_0016_hi_threat.mp3",
+    "text": "There is a suspicious package near the entrance",
+    "language": "hi",
+    "category": "threat",
+    "emotion": "fear",
+    "threat_level": "high",
+    "created_at": "2026-01-07T20:59:05.447522"
+  },
+  {
+    "id": 17,
+    "audio_file": "audio\\sample_0017_hi_threat.mp3",
+    "text": "I heard gunshots from the north building",
+    "language": "hi",
+    "category": "threat",
+    "emotion": "fear",
+    "threat_level": "high",
+    "created_at": "2026-01-07T20:59:05.934322"
+  },
+  {
+    "id": 18,
+    "audio_file": "audio\\sample_0018_hi_threat.mp3",
+    "text": "Someone is following me, I need help",
+    "language": "hi",
+    "category": "threat",
+    "emotion": "fear",
+    "threat_level": "high",
+    "created_at": "2026-01-07T20:59:06.430984"
+  },
+  {
+    "id": 19,
+    "audio_file": "audio\\sample_0019_hi_threat.mp3",
+    "text": "There's smoke coming from the basement",
+    "language": "hi",
+    "category": "threat",
+    "emotion": "fear",
+    "threat_level": "high",
+    "created_at": "2026-01-07T20:59:07.076446"
+  },
+  {
+    "id": 20,
+    "audio_file": "audio\\sample_0020_hi_threat.mp3",
+    "text": "Unidentified person trying to access restricted area",
+    "language": "hi",
+    "category": "threat",
+    "emotion": "fear",
+    "threat_level": "high",
+    "created_at": "2026-01-07T20:59:07.581044"
+  },
+  {
+    "id": 21,
+    "audio_file": "audio\\sample_0021_hi_emergency.mp3",
+    "text": "Medical emergency on third floor",
+    "language": "hi",
+    "category": "emergency",
+    "emotion": "panic",
+    "threat_level": "critical",
+    "created_at": "2026-01-07T20:59:08.198009"
+  },
+  {
+    "id": 22,
+    "audio_file": "audio\\sample_0022_hi_emergency.mp3",
+    "text": "Fire alarm activated in building B",
+    "language": "hi",
+    "category": "emergency",
+    "emotion": "panic",
+    "threat_level": "critical",
+    "created_at": "2026-01-07T20:59:08.803233"
+  },
+  {
+    "id": 23,
+    "audio_file": "audio\\sample_0023_hi_emergency.mp3",
+    "text": "Security breach at main gate",
+    "language": "hi",
+    "category": "emergency",
+    "emotion": "panic",
+    "threat_level": "critical",
+    "created_at": "2026-01-07T20:59:09.316880"
+  },
+  {
+    "id": 24,
+    "audio_file": "audio\\sample_0024_hi_emergency.mp3",
+    "text": "Need immediate assistance",
+    "language": "hi",
+    "category": "emergency",
+    "emotion": "panic",
+    "threat_level": "critical",
+    "created_at": "2026-01-07T20:59:09.736551"
+  },
+  {
+    "id": 25,
+    "audio_file": "audio\\sample_0025_hi_emergency.mp3",
+    "text": "Evacuate the building now",
+    "language": "hi",
+    "category": "emergency",
+    "emotion": "panic",
+    "threat_level": "critical",
+    "created_at": "2026-01-07T20:59:10.038188"
+  },
+  {
+    "id": 26,
+    "audio_file": "audio\\sample_0026_hi_normal.mp3",
+    "text": "Meeting scheduled for 3 PM today",
+    "language": "hi",
+    "category": "normal",
+    "emotion": "neutral",
+    "threat_level": "low",
+    "created_at": "2026-01-07T20:59:10.454845"
+  },
+  {
+    "id": 27,
+    "audio_file": "audio\\sample_0027_hi_normal.mp3",
+    "text": "Can you check the inventory report",
+    "language": "hi",
+    "category": "normal",
+    "emotion": "neutral",
+    "threat_level": "low",
+    "created_at": "2026-01-07T20:59:10.851666"
+  },
+  {
+    "id": 28,
+    "audio_file": "audio\\sample_0028_hi_normal.mp3",
+    "text": "The conference room is available",
+    "language": "hi",
+    "category": "normal",
+    "emotion": "neutral",
+    "threat_level": "low",
+    "created_at": "2026-01-07T20:59:11.170262"
+  },
+  {
+    "id": 29,
+    "audio_file": "audio\\sample_0029_hi_normal.mp3",
+    "text": "Please update the attendance sheet",
+    "language": "hi",
+    "category": "normal",
+    "emotion": "neutral",
+    "threat_level": "low",
+    "created_at": "2026-01-07T20:59:11.468531"
+  },
+  {
+    "id": 30,
+    "audio_file": "audio\\sample_0030_hi_normal.mp3",
+    "text": "I'll be working from home tomorrow",
+    "language": "hi",
+    "category": "normal",
+    "emotion": "neutral",
+    "threat_level": "low",
+    "created_at": "2026-01-07T20:59:12.031333"
+  },
+  {
+    "id": 31,
+    "audio_file": "audio\\sample_0031_ta_threat.mp3",
+    "text": "There is a suspicious package near the entrance",
+    "language": "ta",
+    "category": "threat",
+    "emotion": "fear",
+    "threat_level": "high",
+    "created_at": "2026-01-07T20:59:12.486348"
+  },
+  {
+    "id": 32,
+    "audio_file": "audio\\sample_0032_ta_threat.mp3",
+    "text": "I heard gunshots from the north building",
+    "language": "ta",
+    "category": "threat",
+    "emotion": "fear",
+    "threat_level": "high",
+    "created_at": "2026-01-07T20:59:12.902966"
+  },
+  {
+    "id": 33,
+    "audio_file": "audio\\sample_0033_ta_threat.mp3",
+    "text": "Someone is following me, I need help",
+    "language": "ta",
+    "category": "threat",
+    "emotion": "fear",
+    "threat_level": "high",
+    "created_at": "2026-01-07T20:59:13.627565"
+  },
+  {
+    "id": 34,
+    "audio_file": "audio\\sample_0034_ta_threat.mp3",
+    "text": "There's smoke coming from the basement",
+    "language": "ta",
+    "category": "threat",
+    "emotion": "fear",
+    "threat_level": "high",
+    "created_at": "2026-01-07T20:59:13.921661"
+  },
+  {
+    "id": 35,
+    "audio_file": "audio\\sample_0035_ta_threat.mp3",
+    "text": "Unidentified person trying to access restricted area",
+    "language": "ta",
+    "category": "threat",
+    "emotion": "fear",
+    "threat_level": "high",
+    "created_at": "2026-01-07T20:59:14.240236"
+  },
+  {
+    "id": 36,
+    "audio_file": "audio\\sample_0036_ta_emergency.mp3",
+    "text": "Medical emergency on third floor",
+    "language": "ta",
+    "category": "emergency",
+    "emotion": "panic",
+    "threat_level": "critical",
+    "created_at": "2026-01-07T20:59:14.651328"
+  },
+  {
+    "id": 37,
+    "audio_file": "audio\\sample_0037_ta_emergency.mp3",
+    "text": "Fire alarm activated in building B",
+    "language": "ta",
+    "category": "emergency",
+    "emotion": "panic",
+    "threat_level": "critical",
+    "created_at": "2026-01-07T20:59:15.178044"
+  },
+  {
+    "id": 38,
+    "audio_file": "audio\\sample_0038_ta_emergency.mp3",
+    "text": "Security breach at main gate",
+    "language": "ta",
+    "category": "emergency",
+    "emotion": "panic",
+    "threat_level": "critical",
+    "created_at": "2026-01-07T20:59:15.571878"
+  },
+  {
+    "id": 39,
+    "audio_file": "audio\\sample_0039_ta_emergency.mp3",
+    "text": "Need immediate assistance",
+    "language": "ta",
+    "category": "emergency",
+    "emotion": "panic",
+    "threat_level": "critical",
+    "created_at": "2026-01-07T20:59:15.860415"
+  },
+  {
+    "id": 40,
+    "audio_file": "audio\\sample_0040_ta_emergency.mp3",
+    "text": "Evacuate the building now",
+    "language": "ta",
+    "category": "emergency",
+    "emotion": "panic",
+    "threat_level": "critical",
+    "created_at": "2026-01-07T20:59:16.405718"
+  },
+  {
+    "id": 41,
+    "audio_file": "audio\\sample_0041_ta_normal.mp3",
+    "text": "Meeting scheduled for 3 PM today",
+    "language": "ta",
+    "category": "normal",
+    "emotion": "neutral",
+    "threat_level": "low",
+    "created_at": "2026-01-07T20:59:16.792818"
+  },
+  {
+    "id": 42,
+    "audio_file": "audio\\sample_0042_ta_normal.mp3",
+    "text": "Can you check the inventory report",
+    "language": "ta",
+    "category": "normal",
+    "emotion": "neutral",
+    "threat_level": "low",
+    "created_at": "2026-01-07T20:59:17.096609"
+  },
+  {
+    "id": 43,
+    "audio_file": "audio\\sample_0043_ta_normal.mp3",
+    "text": "The conference room is available",
+    "language": "ta",
+    "category": "normal",
+    "emotion": "neutral",
+    "threat_level": "low",
+    "created_at": "2026-01-07T20:59:17.500369"
+  },
+  {
+    "id": 44,
+    "audio_file": "audio\\sample_0044_ta_normal.mp3",
+    "text": "Please update the attendance sheet",
+    "language": "ta",
+    "category": "normal",
+    "emotion": "neutral",
+    "threat_level": "low",
+    "created_at": "2026-01-07T20:59:17.920841"
+  },
+  {
+    "id": 45,
+    "audio_file": "audio\\sample_0045_ta_normal.mp3",
+    "text": "I'll be working from home tomorrow",
+    "language": "ta",
+    "category": "normal",
+    "emotion": "neutral",
+    "threat_level": "low",
+    "created_at": "2026-01-07T20:59:18.266867"
+  }
+]

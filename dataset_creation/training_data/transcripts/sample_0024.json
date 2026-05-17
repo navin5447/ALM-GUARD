@@ -1,0 +1,10 @@
+{
+  "id": 24,
+  "audio_file": "audio\\sample_0024_hi_emergency.mp3",
+  "text": "Need immediate assistance",
+  "language": "hi",
+  "category": "emergency",
+  "emotion": "panic",
+  "threat_level": "critical",
+  "created_at": "2026-01-07T20:59:09.736551"
+}

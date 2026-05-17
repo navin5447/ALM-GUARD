@@ -1,0 +1,22 @@
+{
+  "emotion_labels": [
+    "fear",
+    "panic",
+    "neutral"
+  ],
+  "threat_labels": [
+    "critical",
+    "low",
+    "high"
+  ],
+  "emotion_to_id": {
+    "fear": 0,
+    "panic": 1,
+    "neutral": 2
+  },
+  "threat_to_id": {
+    "critical": 0,
+    "low": 1,
+    "high": 2
+  }
+}

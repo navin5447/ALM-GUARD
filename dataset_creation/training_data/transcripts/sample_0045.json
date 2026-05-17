@@ -1,0 +1,10 @@
+{
+  "id": 45,
+  "audio_file": "audio\\sample_0045_ta_normal.mp3",
+  "text": "I'll be working from home tomorrow",
+  "language": "ta",
+  "category": "normal",
+  "emotion": "neutral",
+  "threat_level": "low",
+  "created_at": "2026-01-07T20:59:18.266867"
+}

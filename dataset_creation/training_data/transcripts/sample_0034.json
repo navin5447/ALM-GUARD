@@ -1,0 +1,10 @@
+{
+  "id": 34,
+  "audio_file": "audio\\sample_0034_ta_threat.mp3",
+  "text": "There's smoke coming from the basement",
+  "language": "ta",
+  "category": "threat",
+  "emotion": "fear",
+  "threat_level": "high",
+  "created_at": "2026-01-07T20:59:13.921661"
+}

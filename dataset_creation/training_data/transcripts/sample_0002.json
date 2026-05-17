@@ -1,0 +1,10 @@
+{
+  "id": 2,
+  "audio_file": "audio\\sample_0002_en_threat.mp3",
+  "text": "I heard gunshots from the north building",
+  "language": "en",
+  "category": "threat",
+  "emotion": "fear",
+  "threat_level": "high",
+  "created_at": "2026-01-07T20:58:59.084819"
+}

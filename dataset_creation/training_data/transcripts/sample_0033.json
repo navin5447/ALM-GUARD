@@ -1,0 +1,10 @@
+{
+  "id": 33,
+  "audio_file": "audio\\sample_0033_ta_threat.mp3",
+  "text": "Someone is following me, I need help",
+  "language": "ta",
+  "category": "threat",
+  "emotion": "fear",
+  "threat_level": "high",
+  "created_at": "2026-01-07T20:59:13.627565"
+}

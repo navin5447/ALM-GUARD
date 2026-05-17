@@ -1,0 +1,23 @@
+{
+  "total_samples": 45,
+  "by_language": {
+    "en": 15,
+    "hi": 15,
+    "ta": 15
+  },
+  "by_category": {
+    "threat": 15,
+    "emergency": 15,
+    "normal": 15
+  },
+  "by_emotion": {
+    "fear": 15,
+    "panic": 15,
+    "neutral": 15
+  },
+  "by_threat_level": {
+    "high": 15,
+    "critical": 15,
+    "low": 15
+  }
+}
