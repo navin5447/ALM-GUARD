@@ -1,0 +1,4 @@
+[core]
+    remote = onedrive
+['remote "onedrive"']
+    url = C:\Users\Navinkumar\OneDrive\DVC-Storage

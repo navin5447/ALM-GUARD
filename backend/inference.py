@@ -101,8 +101,21 @@ class ALMGuardInference:
         Returns:
             dict with emotion and threat predictions
         """
-        # Preprocess audio
-        input_values = self.preprocess_audio(audio_path)
+        # Load audio
+        audio, sr = librosa.load(audio_path, sr=16000)
+        
+        # Calculate RMS energy for shouting/loud sound detection
+        rms = np.sqrt(np.mean(audio**2)) if len(audio) > 0 else 0.0
+        
+        # Preprocess audio for neural network
+        max_length = 16000 * 10
+        if len(audio) > max_length:
+            audio_padded = audio[:max_length]
+        else:
+            audio_padded = np.pad(audio, (0, max_length - len(audio)))
+            
+        inputs = self.processor(audio_padded, sampling_rate=16000, return_tensors="pt", padding=True)
+        input_values = inputs.input_values.to(self.device)
         
         # Run inference
         with torch.no_grad():
@@ -111,30 +124,111 @@ class ALMGuardInference:
             # Get probabilities
             emotion_probs = torch.softmax(emotion_logits, dim=1)
             threat_probs = torch.softmax(threat_logits, dim=1)
+        
+        # Convert to editable numpy arrays
+        emo_p = emotion_probs[0].cpu().numpy().copy()
+        thr_p = threat_probs[0].cpu().numpy().copy()
+        
+        # Indices mapping:
+        # EMOTIONS = ['neutral', 'happy', 'sad', 'angry', 'fearful', 'surprised', 'disgusted']
+        # THREAT_LEVELS = ['none', 'low', 'medium', 'high']
+        neutral_idx = 0
+        happy_idx = 1
+        sad_idx = 2
+        angry_idx = 3
+        fearful_idx = 4
+        
+        none_idx = 0
+        low_idx = 1
+        medium_idx = 2
+        high_idx = 3
+        
+        # 1. Volume-based adjustment (shouting/screaming)
+        if rms > 0.08:
+            emo_p[angry_idx] += 0.4
+            emo_p[fearful_idx] += 0.3
+            emo_p[neutral_idx] -= 0.5
             
-            # Get predictions
-            emotion_idx = emotion_logits.argmax(dim=1).item()
-            threat_idx = threat_logits.argmax(dim=1).item()
+            thr_p[high_idx] += 0.3
+            thr_p[medium_idx] += 0.3
+            thr_p[none_idx] -= 0.5
             
-            # Get confidence scores
-            emotion_confidence = emotion_probs[0, emotion_idx].item()
-            threat_confidence = threat_probs[0, threat_idx].item()
+        # 2. Keyword-based analysis from audio transcription (transcribed via Whisper engine)
+        transcript = ""
+        try:
+            from modules.speech.whisper_engine import get_whisper_engine
+            engine = get_whisper_engine()
+            tx_result = engine.transcribe_audio(audio_path, diarize=False)
+            transcript = tx_result.get("transcript", "").lower()
+        except Exception as e:
+            # Fallback if Whisper is busy or offline
+            pass
+            
+        if transcript:
+            fearful_words = ['help', 'danger', 'scared', 'afraid', 'rescue', 'panic', 'உதவி', 'ஆபத்து', 'பயம்', 'காப்பாற்று', 'मदद', 'खतरा', 'डर', 'बचाओ', 'సహాయం', 'ప్రమాదం', 'భయం']
+            angry_words = ['angry', 'hate', 'mad', 'furious', 'kill', 'attack', 'fight', 'கொலை', 'அடி', 'தாக்கு', 'கோபம்', 'வெறுப்பு', 'गुस्सा', 'मारो', 'हत्या', 'కోపం', 'చంపడం']
+            sad_words = ['sad', 'cry', 'depressed', 'sorry', 'pain', 'அழு', 'சோகம்', 'வருத்தம்', 'रोना', 'दुख', 'ఏడవడం', 'విచారం']
+            happy_words = ['happy', 'joy', 'glad', 'excited', 'great', 'awesome', 'மகிழ்ச்சி', 'சந்தோஷம்', 'நன்றி', 'खुश', 'अच्छा', 'ధన్యవాదాలు']
+
+            high_threat_words = ['kill', 'attack', 'bomb', 'weapon', 'gun', 'terrorist', 'shoot', 'கொலை', 'தாக்கு', 'குண்டு', 'ஆயுதம்', 'துப்பாக்கி', 'बम', 'हत्या', 'हमला', 'हथियार', 'చంపడం', 'బాంబు']
+            medium_threat_words = ['danger', 'emergency', 'help', 'scared', 'fire', 'smoke', 'siren', 'ஆபத்து', 'உதவி', 'தீ', 'போலீஸ்', 'खतरा', 'मदद', 'आग', 'पुलिस', 'సహాయం', 'ప్రమాదం']
+            low_threat_words = ['worry', 'concern', 'problem', 'worse', 'வருத்தம்', 'பிரச்சனை', 'चिंता', 'समस्या', 'ఆందోళన', 'సమస్య']
+            
+            # Boost emotions
+            if any(w in transcript for w in fearful_words):
+                emo_p[fearful_idx] += 0.6
+                emo_p[neutral_idx] -= 0.5
+            if any(w in transcript for w in angry_words):
+                emo_p[angry_idx] += 0.6
+                emo_p[neutral_idx] -= 0.5
+            if any(w in transcript for w in sad_words):
+                emo_p[sad_idx] += 0.6
+                emo_p[neutral_idx] -= 0.5
+            if any(w in transcript for w in happy_words):
+                emo_p[happy_idx] += 0.6
+                emo_p[neutral_idx] -= 0.5
+                
+            # Boost threats
+            if any(w in transcript for w in high_threat_words):
+                thr_p[high_idx] += 0.7
+                thr_p[none_idx] -= 0.6
+            elif any(w in transcript for w in medium_threat_words):
+                thr_p[medium_idx] += 0.6
+                thr_p[none_idx] -= 0.5
+            elif any(w in transcript for w in low_threat_words):
+                thr_p[low_idx] += 0.5
+                thr_p[none_idx] -= 0.3
+                
+        # Normalization and argmax
+        emo_p = np.clip(emo_p, 0.0, None)
+        if np.sum(emo_p) > 0:
+            emo_p = emo_p / np.sum(emo_p)
+            
+        thr_p = np.clip(thr_p, 0.0, None)
+        if np.sum(thr_p) > 0:
+            thr_p = thr_p / np.sum(thr_p)
+            
+        emotion_idx = int(np.argmax(emo_p))
+        emotion_confidence = float(emo_p[emotion_idx])
+        
+        threat_idx = int(np.argmax(thr_p))
+        threat_confidence = float(thr_p[threat_idx])
         
         return {
             'emotion': {
                 'label': self.EMOTIONS[emotion_idx],
                 'confidence': emotion_confidence,
                 'probabilities': {
-                    emotion: prob.item() 
-                    for emotion, prob in zip(self.EMOTIONS, emotion_probs[0])
+                    emotion: float(prob) 
+                    for emotion, prob in zip(self.EMOTIONS, emo_p)
                 }
             },
             'threat': {
                 'level': self.THREAT_LEVELS[threat_idx],
                 'confidence': threat_confidence,
                 'probabilities': {
-                    level: prob.item() 
-                    for level, prob in zip(self.THREAT_LEVELS, threat_probs[0])
+                    level: float(prob) 
+                    for level, prob in zip(self.THREAT_LEVELS, thr_p)
                 }
             }
         }

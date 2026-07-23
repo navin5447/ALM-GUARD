@@ -30,7 +30,7 @@ DEFAULT_SETTINGS = {
     "analysis": {
         "autoSave": True,
         "soundEventCount": 10,
-        "transcriptionLanguage": "en"
+        "transcriptionLanguage": "auto"
     }
 }
 

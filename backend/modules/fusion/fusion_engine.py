@@ -124,7 +124,11 @@ class FusionEngine:
         
         for event in sound_events:
             label = event["label"].lower()
-            confidence = event["confidence"]
+            confidence = event.get("confidence", 0.0)
+            
+            # Ignore low confidence sound events to prevent false positives
+            if confidence < 0.25:
+                continue
             
             # Critical threats
             for threat, weight in critical_threats.items():
@@ -144,19 +148,36 @@ class FusionEngine:
                             score += confidence * weight
                             break
         
-        # Boost score if any critical/high/medium threat is present in any detected sound (top 10)
+        # Boost score if any critical/high/medium threat is present in any detected sound (top 10) with significant confidence
         found_gunshot = False
         for event in sound_events:
             label = event["label"].lower()
-            if label in critical_threats:
-                score = max(score, critical_threats[label])
-                if label == "gunshot" or label == "gun shot":
-                    found_gunshot = True
-            elif label in high_threats:
-                score = max(score, high_threats[label])
-            elif label in medium_threats:
-                score = max(score, medium_threats[label])
-        # If gunshot is found anywhere in top 10, ensure score is at least 0.9
+            confidence = event.get("confidence", 0.0)
+            
+            # Require higher confidence for the boost to prevent false positives
+            if confidence < 0.40:
+                continue
+                
+            # Critical threats
+            for threat, weight in critical_threats.items():
+                if threat in label:
+                    score = max(score, weight)
+                    if threat in ["gunshot", "gun shot"]:
+                        found_gunshot = True
+                    break
+            else:
+                # High threats
+                for threat, weight in high_threats.items():
+                    if threat in label:
+                        score = max(score, weight)
+                        break
+                else:
+                    # Medium threats
+                    for threat, weight in medium_threats.items():
+                        if threat in label:
+                            score = max(score, weight)
+                            break
+        # If gunshot is found anywhere in top 10 with sufficient confidence, ensure score is at least 0.9
         if found_gunshot:
             score = max(score, 0.9)
         

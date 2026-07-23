@@ -246,6 +246,7 @@ async def analyze_audio(file: UploadFile = File(...), current_user: dict = Depen
     Performs speech transcription, sound detection, and fusion analysis
     """
     temp_file = None
+    wav_file = None
     
     try:
         logger.info(f"Processing audio file: {file.filename}")
@@ -303,15 +304,20 @@ async def analyze_audio(file: UploadFile = File(...), current_user: dict = Depen
             sound_result
         )
         
+        # Add segments to metadata so they are saved to database
+        db_metadata = fusion_result.get("metadata", {}).copy()
+        db_metadata["segments"] = speech_result.get("segments", [])
+
         # Build response
         response = {
             "success": True,
             "filename": file.filename,
             "timestamp": datetime.utcnow().isoformat(),
             "speech_text": speech_result.get("transcript", ""),
+            "segments": speech_result.get("segments", []),
             "sound_events": sound_result.get("events", []),
             "fusion_reasoning": fusion_result.get("reasoning_prompt", ""),
-            "metadata": fusion_result.get("metadata", {}),
+            "metadata": db_metadata,
             "analysis": fusion_result.get("fusion_data", {})
         }
         
@@ -323,7 +329,7 @@ async def analyze_audio(file: UploadFile = File(...), current_user: dict = Depen
                 threat_score=fusion_result.get("metadata", {}).get("threat_score", 0),
                 risk_level=fusion_result.get("metadata", {}).get("risk_level", "NORMAL"),
                 sounds=sound_result.get("events", []),
-                metadata=fusion_result.get("metadata", {})
+                metadata=db_metadata
             )
             response["analysis_id"] = analysis_id
             logger.info(f"Saved analysis to database with ID: {analysis_id}")
@@ -388,7 +394,7 @@ async def analyze_audio(file: UploadFile = File(...), current_user: dict = Depen
         if temp_file and os.path.exists(temp_file):
             try:
                 os.unlink(temp_file)
-                if temp_file != wav_file and os.path.exists(wav_file):
+                if wav_file and temp_file != wav_file and os.path.exists(wav_file):
                     os.unlink(wav_file)
             except Exception as e:
                 logger.warning(f"Cleanup failed: {e}")
@@ -464,11 +470,12 @@ async def analyze_emotion_threat(file: UploadFile = File(...), current_user: dic
 
 
 @app.post("/api/transcribe")
-async def transcribe_audio(file: UploadFile = File(...)):
+async def transcribe_audio(file: UploadFile = File(...), current_user: dict = Depends(get_current_user)):
     """
     Transcribe audio file to text only
     """
     temp_file = None
+    wav_file = None
     
     try:
         logger.info(f"Transcribing audio: {file.filename}")
@@ -503,18 +510,19 @@ async def transcribe_audio(file: UploadFile = File(...)):
         if temp_file and os.path.exists(temp_file):
             try:
                 os.unlink(temp_file)
-                if temp_file != wav_file and os.path.exists(wav_file):
+                if wav_file and temp_file != wav_file and os.path.exists(wav_file):
                     os.unlink(wav_file)
             except:
                 pass
 
 
 @app.post("/api/detect-sound")
-async def detect_sound(file: UploadFile = File(...)):
+async def detect_sound(file: UploadFile = File(...), current_user: dict = Depends(get_current_user)):
     """
     Detect sound events in audio file
     """
     temp_file = None
+    wav_file = None
     
     try:
         logger.info(f"Detecting sounds: {file.filename}")
@@ -544,16 +552,16 @@ async def detect_sound(file: UploadFile = File(...)):
         if temp_file and os.path.exists(temp_file):
             try:
                 os.unlink(temp_file)
-                if temp_file != wav_file and os.path.exists(wav_file):
+                if wav_file and temp_file != wav_file and os.path.exists(wav_file):
                     os.unlink(wav_file)
             except:
                 pass
 
 
-@app.websocket("/ws/audio-stream")
+@app.websocket("/ws/audio-stream-mock")
 async def websocket_audio_handler(websocket: WebSocket):
     """
-    WebSocket endpoint for real-time audio streaming
+    WebSocket endpoint for real-time audio streaming (Mock)
     """
     await manager.connect(websocket)
     
@@ -588,7 +596,7 @@ async def websocket_audio_handler(websocket: WebSocket):
 
 
 @app.get("/api/stats")
-async def get_stats():
+async def get_stats(current_user: Optional[dict] = Depends(get_current_user_optional)):
     """Get system statistics"""
     db_stats = database.get_statistics()
     
@@ -605,7 +613,7 @@ async def get_stats():
 
 
 @app.get("/api/history")
-async def get_history(limit: int = 100, offset: int = 0):
+async def get_history(limit: int = 100, offset: int = 0, current_user: Optional[dict] = Depends(get_current_user_optional)):
     """Get analysis history"""
     try:
         analyses = database.get_all_analyses(limit=limit, offset=offset)
@@ -620,7 +628,7 @@ async def get_history(limit: int = 100, offset: int = 0):
 
 
 @app.get("/api/history/{analysis_id}")
-async def get_history_item(analysis_id: int):
+async def get_history_item(analysis_id: int, current_user: Optional[dict] = Depends(get_current_user_optional)):
     """Get single analysis by ID"""
     try:
         analysis = database.get_analysis_by_id(analysis_id)
@@ -636,7 +644,7 @@ async def get_history_item(analysis_id: int):
 
 
 @app.delete("/api/history/{analysis_id}")
-async def delete_history_item(analysis_id: int):
+async def delete_history_item(analysis_id: int, current_user: dict = Depends(get_current_user)):
     """Delete analysis by ID"""
     try:
         deleted = database.delete_analysis(analysis_id)
@@ -652,7 +660,7 @@ async def delete_history_item(analysis_id: int):
 
 
 @app.get("/api/export/csv")
-async def export_csv(limit: int = 100):
+async def export_csv(limit: int = 100, current_user: Optional[dict] = Depends(get_current_user_optional)):
     """Export analyses as CSV"""
     try:
         from modules.utils.export_utils import generate_csv_report
@@ -674,7 +682,7 @@ async def export_csv(limit: int = 100):
 
 
 @app.get("/api/export/pdf")
-async def export_pdf(limit: int = 50):
+async def export_pdf(limit: int = 50, current_user: Optional[dict] = Depends(get_current_user_optional)):
     """Export analyses as PDF"""
     try:
         from modules.utils.export_utils import generate_pdf_report
@@ -696,7 +704,7 @@ async def export_pdf(limit: int = 50):
 
 
 @app.get("/api/export/analysis/{analysis_id}/pdf")
-async def export_single_analysis_pdf(analysis_id: int):
+async def export_single_analysis_pdf(analysis_id: int, current_user: Optional[dict] = Depends(get_current_user_optional)):
     """Export single analysis as PDF"""
     try:
         from modules.utils.export_utils import generate_single_analysis_pdf
@@ -723,7 +731,7 @@ async def export_single_analysis_pdf(analysis_id: int):
 
 
 @app.post("/api/analyze/batch")
-async def analyze_batch(files: List[UploadFile] = File(...)):
+async def analyze_batch(files: List[UploadFile] = File(...), current_user: dict = Depends(get_current_user)):
     """
     Analyze multiple audio files in batch
     """
@@ -734,6 +742,7 @@ async def analyze_batch(files: List[UploadFile] = File(...)):
     
     for file in files:
         temp_file = None
+        wav_file = None
         try:
             logger.info(f"Processing batch file: {file.filename}")
             
@@ -813,7 +822,7 @@ async def analyze_batch(files: List[UploadFile] = File(...)):
             if temp_file and os.path.exists(temp_file):
                 try:
                     os.unlink(temp_file)
-                    if temp_file != wav_file and os.path.exists(wav_file):
+                    if wav_file and temp_file != wav_file and os.path.exists(wav_file):
                         os.unlink(wav_file)
                 except:
                     pass
@@ -1293,15 +1302,20 @@ async def websocket_audio_stream(websocket: WebSocket):
                                 sound_result
                             )
                             
+                            # Prepare metadata with segments
+                            db_metadata = fusion_result.get("metadata", {}).copy()
+                            db_metadata["segments"] = speech_result.get("segments", [])
+
                             # Send results back to client
                             await websocket.send_json({
                                 "type": "analysis",
                                 "timestamp": datetime.utcnow().isoformat(),
                                 "transcript": speech_result.get("transcript", ""),
+                                "segments": speech_result.get("segments", []),
                                 "sounds": sound_result.get("events", []),
                                 "threat_score": fusion_result.get("metadata", {}).get("threat_score", 0),
                                 "risk_level": fusion_result.get("metadata", {}).get("risk_level", "NORMAL"),
-                                "metadata": fusion_result.get("metadata", {})
+                                "metadata": db_metadata
                             })
                             
                             # Save to database
@@ -1312,7 +1326,7 @@ async def websocket_audio_stream(websocket: WebSocket):
                                     threat_score=fusion_result.get("metadata", {}).get("threat_score", 0),
                                     risk_level=fusion_result.get("metadata", {}).get("risk_level", "NORMAL"),
                                     sounds=sound_result.get("events", []),
-                                    metadata=fusion_result.get("metadata", {})
+                                    metadata=db_metadata
                                 )
                             except Exception as db_error:
                                 logger.warning(f"Failed to save stream analysis: {db_error}")

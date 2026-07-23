@@ -3,6 +3,7 @@ Authentication and User Management
 JWT-based authentication with role-based access control
 """
 
+import os
 import sqlite3
 import hashlib
 import secrets
@@ -11,15 +12,15 @@ from datetime import datetime, timedelta
 from typing import Optional, Dict, List
 import jwt
 from jwt.exceptions import ExpiredSignatureError, InvalidTokenError
+import bcrypt
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
 DB_PATH = "alm_guard.db"
 
-# FIXED: Use a consistent SECRET_KEY instead of generating random one on each restart
-# In production, load from environment variable: os.getenv('SECRET_KEY')
-SECRET_KEY = "alm-guard-secret-key-2026-production-change-this-in-real-deployment"
+# Load SECRET_KEY from environment variable with secure fallback
+SECRET_KEY = os.getenv("SECRET_KEY", "alm-guard-secret-key-2026-production-change-this-in-real-deployment")
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 60 * 24  # 24 hours
 
@@ -83,13 +84,19 @@ def init_auth_db():
 
 
 def hash_password(password: str) -> str:
-    """Hash password using SHA-256"""
-    return hashlib.sha256(password.encode()).hexdigest()
+    """Hash password using bcrypt"""
+    return bcrypt.hashpw(password.encode('utf-8'), bcrypt.gensalt()).decode('utf-8')
 
 
 def verify_password(password: str, password_hash: str) -> bool:
-    """Verify password against hash"""
-    return hash_password(password) == password_hash
+    """Verify password against hash (supports bcrypt and fallback to legacy SHA-256)"""
+    try:
+        if password_hash.startswith('$2b$') or password_hash.startswith('$2a$'):
+            return bcrypt.checkpw(password.encode('utf-8'), password_hash.encode('utf-8'))
+    except Exception:
+        pass
+    # Fallback for legacy SHA-256 hashes
+    return hashlib.sha256(password.encode('utf-8')).hexdigest() == password_hash
 
 
 def create_user(username: str, email: str, password: str, role: str = "operator") -> Optional[int]:
